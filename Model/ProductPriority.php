@@ -39,7 +39,7 @@ class ProductPriority
 
     public function setCellColor(string $cellColor): ProductPriority
     {
-        $this->setData(self::KEY_CELL_COLOR, $cellColor);
+        return $this->setData(self::KEY_CELL_COLOR, $cellColor);
     }
 
     public function getProportionValue()

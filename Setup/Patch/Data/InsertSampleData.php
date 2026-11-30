@@ -68,6 +68,8 @@ class InsertSampleData implements DataPatchInterface
             } catch (CouldNotSaveException $e) {
             }
         }
+
+        return $this;
     }
 
     public static function getDependencies(): array
