@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace RunAsRoot\ProductPriorities\Test\Unit\Model\ProductPriority\DataProvider;
 
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Magento\Framework\App\Request\DataPersistorInterface;
 use Magento\Ui\DataProvider\Modifier\PoolInterface;
 use RunAsRoot\ProductPriorities\Model\ProductPriority\DataProvider;
 use RunAsRoot\ProductPriorities\Model\ResourceModel\ProductPriority\Collection;
 use RunAsRoot\ProductPriorities\Model\ResourceModel\ProductPriority\CollectionFactory;
-use RunAsRoot\ProductPriorities\Api\Data\ProductPriorityInterface;
+use RunAsRoot\ProductPriorities\Model\ProductPriority;
 
 class DataProviderTest extends TestCase
 {
@@ -56,12 +55,8 @@ class DataProviderTest extends TestCase
         $data = ['entity_id' => $priorityId, 'name' => 'New'];
         $data1 = ['entity_id' => $priorityId1, 'name' => 'A'];
         $data2 = ['entity_id' => $priorityId2, 'name' => 'B'];
-        $productPriority1 = $this->getMockBuilder(ProductPriorityInterface::class)
-            ->setMethods(['getEntityId', 'getData'])
-            ->getMockForAbstractClass();
-        $productPriority2 = $this->getMockBuilder(ProductPriorityInterface::class)
-            ->setMethods(['getEntityId', 'getData'])
-            ->getMockForAbstractClass();
+        $productPriority1 = $this->createMock(ProductPriority::class);
+        $productPriority2 = $this->createMock(ProductPriority::class);
 
         $this->collection->expects($this->once())
             ->method('getItems')
@@ -81,9 +76,7 @@ class DataProviderTest extends TestCase
             ->with('product_priority')
             ->willReturn($data);
 
-        $productPriorityNew = $this->getMockBuilder(ProductPriorityInterface::class)
-            ->setMethods(['getEntityId', 'getData', 'setData'])
-            ->getMockForAbstractClass();
+        $productPriorityNew = $this->createMock(ProductPriority::class);
         $this->collection->method('getNewEmptyItem')
             ->willReturn($productPriorityNew);
 

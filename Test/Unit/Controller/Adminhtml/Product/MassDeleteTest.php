@@ -44,21 +44,15 @@ class MassDeleteTest extends TestCase
         $this->collectionFactoryMock = $this->createMock(CollectionFactory::class);
         $this->productPriorityRepositoryMock = $this->createMock(ProductPriorityRepositoryInterface::class);
 
-        $this->requestMock = $this->getMockBuilder(Http::class)
-            ->disableOriginalConstructor()
-            ->setMethods([])
-            ->getMock();
+        $this->requestMock = $this->createMock(Http::class);
 
-        $this->contextMock->expects($this->any())
+        $this->contextMock
             ->method('getRequest')
             ->willReturn($this->requestMock);
 
-        $resultFactoryMock = $this->getMockBuilder(\Magento\Framework\Controller\ResultFactory::class)
-            ->disableOriginalConstructor()
-            ->setMethods([])
-            ->getMock();
+        $resultFactoryMock = $this->createMock(ResultFactory::class);
 
-        $this->contextMock->expects($this->any())
+        $this->contextMock
             ->method('getResultFactory')
             ->willReturn($resultFactoryMock);
 
@@ -121,27 +115,28 @@ class MassDeleteTest extends TestCase
             ->method('getItems')
             ->willReturn([$priorityMock1, $priorityMock2]);
 
-        $this->productPriorityRepositoryMock
-            ->expects($this->at(0))
-            ->method('delete')
-            ->with($priorityMock1)
-            ->willReturn(true);
-
-
         $errorMessage = __('Cannot delete priority with id 5');
+        $deleted = [];
         $this->productPriorityRepositoryMock
-            ->expects($this->at(1))
+            ->expects($this->exactly(2))
             ->method('delete')
-            ->with($priorityMock2)
-            ->willThrowException(new CouldNotDeleteException($errorMessage));
+            ->willReturnCallback(static function ($priority) use (&$deleted, $priorityMock2, $errorMessage): bool {
+                $deleted[] = $priority;
+                if ($priority === $priorityMock2) {
+                    throw new CouldNotDeleteException($errorMessage);
+                }
+                return true;
+            });
 
         $this->messageManagerMock
+            ->expects($this->once())
             ->method('addErrorMessage')
-            ->with($errorMessage)
+            ->with((string)$errorMessage)
             ->willReturnSelf();
 
         $successMessage = __('A total of %1 record(s) have been deleted.', 1);
         $this->messageManagerMock
+            ->expects($this->once())
             ->method('addSuccessMessage')
             ->with($successMessage)
             ->willReturnSelf();
@@ -151,7 +146,7 @@ class MassDeleteTest extends TestCase
             ->with('run_as_root/product/priorities')
             ->willReturnSelf();
 
-
         self::assertInstanceOf(Redirect::class, $this->sut->execute());
+        self::assertSame([$priorityMock1, $priorityMock2], $deleted);
     }
 }

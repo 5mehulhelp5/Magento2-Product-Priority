@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<ruleset name="RunAsRoot_ProductPriorities">
+    <config name="ignore_warnings_on_exit" value="1"/>
+    <file>.</file>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <rule ref="Magento2"/>
+    <!-- Report the legacy grid templates' self-closing divs as warnings. -->
+    <rule ref="Magento2.Html.HtmlSelfClosingTags.HtmlSelfClosingNonVoidTag">
+        <type>warning</type>
+    </rule>
+</ruleset>

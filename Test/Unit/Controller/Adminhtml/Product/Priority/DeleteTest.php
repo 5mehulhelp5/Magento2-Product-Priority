@@ -49,12 +49,9 @@ class DeleteTest extends TestCase
             ->method('getMessageManager')
             ->willReturn($this->messageManagerMock);
 
-        $this->requestMock = $this->getMockBuilder(RequestInterface::class)
-            ->disableOriginalConstructor()
-            ->setMethods([])
-            ->getMock();
+        $this->requestMock = $this->createMock(RequestInterface::class);
 
-        $contextMock->expects($this->any())
+        $contextMock
             ->method('getRequest')
             ->willReturn($this->requestMock);
 
