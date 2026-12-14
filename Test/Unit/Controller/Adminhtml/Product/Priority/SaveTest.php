@@ -7,7 +7,7 @@ namespace RunAsRoot\ProductPriorities\Test\Unit\Controller\Adminhtml\Product\Pri
 use Magento\Backend\App\Action\Context;
 use Magento\Backend\Model\View\Result\Redirect;
 use Magento\Framework\App\Request\DataPersistorInterface;
-use Magento\Framework\App\RequestInterface;
+use Magento\Framework\App\Request\Http;
 use Magento\Framework\Controller\Result\RedirectFactory;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Message\ManagerInterface as MessageManagerInterface;
@@ -25,7 +25,7 @@ class SaveTest extends TestCase
 
     private MessageManagerInterface $messageManagerMock;
 
-    private RequestInterface $requestMock;
+    private Http $requestMock;
 
     private DataPersistorInterface $dataPersistorMock;
 
@@ -58,11 +58,9 @@ class SaveTest extends TestCase
             ->method('getMessageManager')
             ->willReturn($this->messageManagerMock);
 
-        $this->requestMock = $this->getMockBuilder(RequestInterface::class)
-            ->setMethods(['getParam', 'getPostValue'])
-            ->getMockForAbstractClass();
+        $this->requestMock = $this->createMock(Http::class);
 
-        $contextMock->expects($this->any())
+        $contextMock
             ->method('getRequest')
             ->willReturn($this->requestMock);
 
@@ -85,7 +83,6 @@ class SaveTest extends TestCase
     public function testSaveActionWithoutPostValue(): void
     {
         $this->requestMock
-            ->expects($this->any())
             ->method('getPostValue')
             ->willReturn(false);
 
@@ -106,7 +103,7 @@ class SaveTest extends TestCase
             'cell_color' => 'rgb(255,0,0)'
         ];
 
-        $this->requestMock->expects($this->any())
+        $this->requestMock
             ->method('getPostValue')
             ->willReturn($postData);
         $this->requestMock->expects($this->atLeastOnce())
@@ -131,7 +128,7 @@ class SaveTest extends TestCase
             ->with($this->productPriorityModelMock);
 
 
-        $this->dataPersistorMock->expects($this->any())
+        $this->dataPersistorMock->expects($this->once())
             ->method('clear')
             ->with('product_priority');
 
@@ -149,7 +146,7 @@ class SaveTest extends TestCase
 
     public function testSaveActionNoId(): void
     {
-        $this->requestMock->expects($this->any())
+        $this->requestMock
             ->method('getPostValue')
             ->willReturn(['entity_id' => 1]);
         $this->requestMock->expects($this->atLeastOnce())
@@ -180,6 +177,7 @@ class SaveTest extends TestCase
 
     public function testSaveActionAndContinue(): void
     {
+        $this->productPriorityModelMock->method('getEntityId')->willReturn($this->entityId);
         $postData = [
             'name' => 'A',
             'proportion_value' => 90,
@@ -187,7 +185,7 @@ class SaveTest extends TestCase
             'back' => 'continue'
         ];
 
-        $this->requestMock->expects($this->any())
+        $this->requestMock
             ->method('getPostValue')
             ->willReturn($postData);
         $this->requestMock->expects($this->atLeastOnce())
@@ -212,7 +210,7 @@ class SaveTest extends TestCase
             ->with($this->productPriorityModelMock);
 
 
-        $this->dataPersistorMock->expects($this->any())
+        $this->dataPersistorMock->expects($this->once())
             ->method('clear')
             ->with('product_priority');
 
@@ -230,7 +228,7 @@ class SaveTest extends TestCase
 
     public function testSaveActionThrowsException(): void
     {
-        $this->requestMock->expects($this->any())
+        $this->requestMock
             ->method('getPostValue')
             ->willReturn(['entity_id' => $this->entityId]);
 
@@ -261,7 +259,7 @@ class SaveTest extends TestCase
         $this->messageManagerMock->expects($this->once())
             ->method('addExceptionMessage');
 
-        $this->dataPersistorMock->expects($this->any())
+        $this->dataPersistorMock->expects($this->once())
             ->method('set')
             ->with(
                 'product_priority',

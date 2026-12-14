@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace RunAsRoot\ProductPriorities\Test\Unit\Block\Adminhtml\ProductPriority\Buttons;
 
 use PHPUnit\Framework\TestCase;
-use Magento\Framework\Phrase;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Backend\Block\Widget\Context;
 use RunAsRoot\ProductPriorities\Api\Data\ProductPriorityInterface;
@@ -62,7 +61,7 @@ class GenericButtonTest extends TestCase
         $this->productPriorityRepositoryMock
             ->method('get')
             ->with($entityId)
-            ->willThrowException(new NoSuchEntityException($this->createMock(Phrase::class)));
+            ->willThrowException(NoSuchEntityException::singleField('entity_id', $entityId));
 
         self::assertNull($this->sut->getEntityId());
     }

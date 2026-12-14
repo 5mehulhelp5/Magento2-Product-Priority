@@ -7,7 +7,7 @@ namespace RunAsRoot\ProductPriorities\Test\Unit\DataProvider;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Reports\Model\Item as ReportItem;
 use PHPUnit\Framework\TestCase;
-use RunAsRoot\ProductPriorities\Api\Data\ProductPriorityInterface;
+use RunAsRoot\ProductPriorities\Model\ProductPriority;
 use RunAsRoot\ProductPriorities\ConfigProvider\General as ConfigProvider;
 use RunAsRoot\ProductPriorities\DataProvider\Priority;
 use RunAsRoot\ProductPriorities\Model\ResourceModel\ProductPriority\Collection as PriorityCollection;
@@ -103,12 +103,8 @@ class PriorityTest extends TestCase
             ->with('proportion_value', 'DESC')
             ->willReturnSelf();
 
-        $priorityMock1 = $this->getMockBuilder(ProductPriorityInterface::class)
-            ->setMethods(['getName', 'toArray'])
-            ->getMockForAbstractClass();
-        $priorityMock2 = $this->getMockBuilder(ProductPriorityInterface::class)
-            ->setMethods(['getName', 'toArray'])
-            ->getMockForAbstractClass();
+        $priorityMock1 = $this->createMock(ProductPriority::class);
+        $priorityMock2 = $this->createMock(ProductPriority::class);
 
         $priorityCollection
             ->expects($this->once())

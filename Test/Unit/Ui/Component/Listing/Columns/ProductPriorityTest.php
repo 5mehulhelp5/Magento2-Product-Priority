@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RunAsRoot\ProductPriorities\Test\Unit\Ui\Component\Listing\Columns;
 
+use PHPUnit\Framework\Attributes\DataProvider as DataProviderAttribute;
 use PHPUnit\Framework\TestCase;
 use Magento\Framework\View\Element\UiComponent\Processor;
 use Magento\Framework\View\Element\UiComponent\ContextInterface;
@@ -68,10 +69,7 @@ class ProductPriorityTest extends TestCase
 
     private function prepareSetUp(): void
     {
-        $this->processorMock = $this->getMockBuilder(Processor::class)
-            ->disableOriginalConstructor()
-            ->setMethods([])
-            ->getMock();
+        $this->processorMock = $this->createMock(Processor::class);
 
         $this->contextMock->expects($this->atLeastOnce())
             ->method('getProcessor')
@@ -84,6 +82,7 @@ class ProductPriorityTest extends TestCase
     /**
      * @dataProvider prepareDataSourceDataProvider
      */
+    #[DataProviderAttribute('prepareDataSourceDataProvider')]
     public function testPrepareDataSourceIsModuleDisabled($dataSource, $expectedResult): void
     {
         $this->configProvider->method('isModuleEnabled')->willReturn(false);
@@ -93,6 +92,7 @@ class ProductPriorityTest extends TestCase
     /**
      * @dataProvider prepareDataSourceDataProvider
      */
+    #[DataProviderAttribute('prepareDataSourceDataProvider')]
     public function testPrepareDataSourceIsModuleEnabled($dataSource, $expectedResult): void
     {
         $this->configProvider->method('isModuleEnabled')->willReturn(true);
@@ -103,7 +103,7 @@ class ProductPriorityTest extends TestCase
         self::assertEquals($expectedResult, $this->sut->prepareDataSource($dataSource));
     }
 
-    public function prepareDataSourceDataProvider(): array
+    public static function prepareDataSourceDataProvider(): array
     {
         return [
             'excludedPriority' => [
