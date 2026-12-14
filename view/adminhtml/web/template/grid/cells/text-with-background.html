@@ -1,3 +1,11 @@
-<div class="data-grid-cell-content"
-     data-bind="style: { 'background-color': $col.getLabel($row()) }"
-     text="$col.getLabel($row())"/>
+<div class="data-grid-cell-content">
+    <span data-bind="
+        style: {
+            'display': 'inline-block',
+            'padding': '0.3rem 0.8rem',
+            'border-radius': '0.3rem',
+            'background-color': $col.getLabel($row()),
+            'color': $row()[$col.index + '_text_color']
+        },
+        text: $col.getLabel($row())"></span>
+</div>

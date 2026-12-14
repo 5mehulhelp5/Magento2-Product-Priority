@@ -63,7 +63,7 @@ Manage the grades under **Marketing → run_as_root → Product Priorities**. Th
 3. Each product’s share is `units sold × 100 ÷ top seller’s units`, rounded down to a whole percentage.
 4. The product gets the grade with the highest threshold that its share reaches.
 
-Products without sales in the period show `-`. The grid uses the aggregated report, so orders appear after the next statistics refresh. To refresh it immediately, open **Reports → Statistics → Refresh Statistics** and refresh **Bestsellers**.
+Products without sales in the period show `-`. Sort the grid by **Priority** to list grade A first. Sorting uses the same units sold, so products without sales come last. The grid uses the aggregated report, so orders appear after the next statistics refresh. To refresh it immediately, open **Reports → Statistics → Refresh Statistics** and refresh **Bestsellers**.
 
 ## Screenshots
 
@@ -72,7 +72,7 @@ Products without sales in the period show `-`. The grid uses the aggregated repo
 
 ### Priority column in the product grid
 
-![Magento product grid with the Priority column grading twelve products from A to F](docs/images/admin-product-grid.png)
+![Magento product grid sorted by the Priority column, grading twelve products from A to F](docs/images/admin-product-grid.png)
 
 ### Priority matrix
 

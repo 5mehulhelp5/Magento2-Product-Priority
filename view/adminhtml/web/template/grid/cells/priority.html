@@ -1,3 +1,14 @@
-<div class="data-grid-cell-content"
-     data-bind="style: { 'background-color': $row()['product_priority']['cell_color'] }"
-     text="$row()['product_priority']['name']"/>
+<div class="data-grid-cell-content">
+    <span data-bind="
+        style: {
+            'display': 'inline-block',
+            'min-width': '3.6rem',
+            'padding': '0.3rem 0.8rem',
+            'border-radius': '0.3rem',
+            'background-color': $row()['product_priority']['cell_color'],
+            'color': $row()['product_priority']['text_color'],
+            'font-weight': '600',
+            'text-align': 'center'
+        },
+        text: $row()['product_priority']['name']"></span>
+</div>

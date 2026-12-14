@@ -115,7 +115,7 @@
                 <label translate="true">% of proportion greater than</label>
             </settings>
         </column>
-        <column name="cell_color">
+        <column name="cell_color" class="RunAsRoot\ProductPriorities\Ui\Component\Listing\Columns\CellColor">
             <settings>
                 <bodyTmpl>RunAsRoot_ProductPriorities/grid/cells/text-with-background</bodyTmpl>
                 <label translate="true">Cell Color</label>
